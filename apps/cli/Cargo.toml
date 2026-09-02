@@ -1,0 +1,22 @@
+[package]
+name = "hundaf-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hundaf"
+path = "src/main.rs"
+
+[dependencies]
+hundaf-common = { workspace = true }
+hundaf-config = { workspace = true }
+
+tokio = { workspace = true }
+clap = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+chrono = { workspace = true }

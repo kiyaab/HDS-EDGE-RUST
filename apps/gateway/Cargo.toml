@@ -1,0 +1,42 @@
+[package]
+name = "hundaf-gateway"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hundaf-gateway"
+path = "src/main.rs"
+
+[dependencies]
+hundaf-common = { workspace = true }
+hundaf-config = { workspace = true }
+hundaf-routing = { workspace = true }
+hundaf-load-balancer = { workspace = true }
+hundaf-health-check = { workspace = true }
+hundaf-circuit-breaker = { workspace = true }
+hundaf-rate-limit = { workspace = true }
+hundaf-security = { workspace = true }
+hundaf-authentication = { workspace = true }
+hundaf-proxy = { workspace = true }
+hundaf-cache = { workspace = true }
+hundaf-metrics = { workspace = true }
+hundaf-logging = { workspace = true }
+
+tokio = { workspace = true }
+axum = { workspace = true }
+hyper = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+clap = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+bytes = { workspace = true }
+http = { workspace = true }
+http-body-util = { workspace = true }
+parking_lot = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+futures-util = { workspace = true }

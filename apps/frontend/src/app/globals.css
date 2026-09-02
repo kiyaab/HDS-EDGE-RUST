@@ -1,0 +1,218 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --hundaf-primary: #151a6b;
+  --hundaf-primary-light: #242cb0;
+  --hundaf-primary-dark: #0c0f42;
+  --hundaf-accent: #fb780f;
+  --hundaf-accent-hover: #ff8c2b;
+  --hundaf-bg: #070a24;
+  --hundaf-card-bg: rgba(21, 26, 107, 0.28);
+  --hundaf-card-border: rgba(251, 120, 15, 0.2);
+  --hundaf-card-glow: rgba(21, 26, 107, 0.4);
+  --hundaf-text: #f0f3ff;
+  --hundaf-text-muted: #94a3b8;
+  --hundaf-success: #10b981;
+  --hundaf-danger: #ef4444;
+  --hundaf-warning: #f59e0b;
+}
+
+body {
+  background-color: var(--hundaf-bg);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(21, 26, 107, 0.4) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(251, 120, 15, 0.12) 0px, transparent 50%);
+  color: var(--hundaf-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphic Edge Cards */
+.edge-card {
+  background: var(--hundaf-card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--hundaf-card-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.25s ease;
+}
+
+.edge-card:hover {
+  border-color: rgba(251, 120, 15, 0.45);
+  box-shadow: 0 10px 40px 0 rgba(251, 120, 15, 0.15);
+}
+
+/* Brand Navbar & Sidebar */
+.edge-sidebar {
+  background: rgba(12, 15, 66, 0.85);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 100vh;
+}
+
+.nav-link-edge {
+  color: var(--hundaf-text-muted);
+  padding: 10px 16px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin-bottom: 4px;
+}
+
+.nav-link-edge:hover {
+  color: #ffffff;
+  background: rgba(251, 120, 15, 0.15);
+  border-left: 3px solid var(--hundaf-accent);
+}
+
+.nav-link-edge.active {
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(21, 26, 107, 0.8) 0%, rgba(251, 120, 15, 0.3) 100%);
+  border-left: 3px solid var(--hundaf-accent);
+}
+
+/* Buttons */
+.btn-hundaf {
+  background: linear-gradient(135deg, var(--hundaf-accent) 0%, #e06000 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(251, 120, 15, 0.3);
+}
+
+.btn-hundaf:hover {
+  background: linear-gradient(135deg, #ff8c2b 0%, var(--hundaf-accent) 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(251, 120, 15, 0.45);
+}
+
+.btn-hundaf-outline {
+  background: transparent;
+  color: var(--hundaf-accent);
+  border: 1px solid var(--hundaf-accent);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-hundaf-outline:hover {
+  background: rgba(251, 120, 15, 0.15);
+  color: #ffffff;
+  border-color: #ff8c2b;
+}
+
+/* Status Badges */
+.badge-healthy {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.badge-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.badge-accent {
+  background: rgba(251, 120, 15, 0.2);
+  color: #fb780f;
+  border: 1px solid rgba(251, 120, 15, 0.4);
+}
+
+/* Pulse animation for live indicators */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--hundaf-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(251, 120, 15, 0.7);
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(251, 120, 15, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(251, 120, 15, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(251, 120, 15, 0);
+  }
+}
+
+/* Custom Table */
+.table-edge {
+  color: var(--hundaf-text);
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+
+.table-edge th {
+  background: transparent;
+  color: var(--hundaf-text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px;
+}
+
+.table-edge td {
+  background: rgba(21, 26, 107, 0.2);
+  padding: 14px 12px;
+  vertical-align: middle;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-edge tr td:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-edge tr td:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(251, 120, 15, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 120, 15, 0.6);
+}

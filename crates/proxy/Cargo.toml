@@ -1,0 +1,21 @@
+[package]
+name = "hundaf-proxy"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+hundaf-common = { workspace = true }
+hundaf-load-balancer = { workspace = true }
+hundaf-circuit-breaker = { workspace = true }
+axum = { workspace = true }
+reqwest = { workspace = true }
+http = { workspace = true }
+bytes = { workspace = true }
+tokio = { workspace = true }
+tokio-tungstenite = { workspace = true }
+futures-util = { workspace = true }
+tracing = { workspace = true }
+url = { workspace = true }
+chrono = { workspace = true }

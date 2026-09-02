@@ -1,0 +1,126 @@
+version: "0.1.0"
+name: "HUNDAF EDGE"
+bind_address: "0.0.0.0:8080"
+control_api_address: "0.0.0.0:8081"
+
+# Global Security Policy
+global_security:
+  waf:
+    enabled: true
+    block_sqli: true
+    block_xss: true
+    block_path_traversal: true
+    custom_patterns: []
+  security_headers:
+    enabled: true
+    content_type_options: "nosniff"
+    frame_options: "DENY"
+    referrer_policy: "strict-origin-when-cross-origin"
+    strict_transport_security: "max-age=31536000; includeSubDomains"
+  ssrf_protection: false # Set false in local development to allow localhost upstreams
+
+# Registered Backend Microservices
+services:
+  - id: "student-api"
+    name: "Student Microservice"
+    description: "Manages student enrollment and academic records"
+    load_balancer: round_robin
+    targets:
+      - url: "http://127.0.0.1:9001"
+        weight: 70
+        enabled: true
+      - url: "http://127.0.0.1:9002"
+        weight: 30
+        enabled: true
+    health_check:
+      path: "/health"
+      interval_secs: 10
+      timeout_secs: 3
+      failure_threshold: 3
+      success_threshold: 2
+      expected_status: 200
+    circuit_breaker:
+      enabled: true
+      failure_rate_threshold: 0.5
+      min_samples: 5
+      recovery_timeout_secs: 10
+      half_open_probes: 2
+    retry:
+      max_retries: 2
+      delay_ms: 100
+      retry_statuses: [502, 503, 504]
+    timeout_secs: 15
+
+  - id: "payment-api"
+    name: "Payment Gateway Service"
+    description: "Processes billing transactions and webhooks"
+    load_balancer: least_connections
+    targets:
+      - url: "http://127.0.0.1:9003"
+        weight: 1
+        enabled: true
+    health_check:
+      path: "/health"
+      interval_secs: 10
+      timeout_secs: 3
+      failure_threshold: 3
+      success_threshold: 2
+      expected_status: 200
+    circuit_breaker:
+      enabled: true
+      failure_rate_threshold: 0.4
+      min_samples: 5
+      recovery_timeout_secs: 15
+      half_open_probes: 2
+    timeout_secs: 30
+
+# Request Routing Rules
+routes:
+  - id: "route-students"
+    name: "Student API Route"
+    path: "/api/students/*"
+    methods: ["GET", "POST", "PUT", "DELETE"]
+    service_id: "student-api"
+    priority: 50
+    hosts: []
+    rate_limit:
+      enabled: true
+      strategy: ip
+      max_requests: 100
+      window_secs: 60
+    cors:
+      enabled: true
+      allow_origins: ["*"]
+      allow_methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+      allow_headers: ["*"]
+      allow_credentials: true
+      max_age_secs: 86400
+    cache:
+      enabled: true
+      ttl_secs: 60
+      max_size_mb: 64
+      cache_methods: ["GET"]
+    enabled: true
+    websocket: false
+
+  - id: "route-payments"
+    name: "Payment Processing Route"
+    path: "/api/payments/*"
+    methods: ["GET", "POST"]
+    service_id: "payment-api"
+    priority: 100
+    hosts: []
+    rate_limit:
+      enabled: true
+      strategy: ip
+      max_requests: 20
+      window_secs: 60
+    cors:
+      enabled: true
+      allow_origins: ["*"]
+      allow_methods: ["GET", "POST", "OPTIONS"]
+      allow_headers: ["*"]
+      allow_credentials: true
+      max_age_secs: 86400
+    enabled: true
+    websocket: false

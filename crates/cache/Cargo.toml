@@ -1,0 +1,15 @@
+[package]
+name = "hundaf-cache"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+hundaf-common = { workspace = true }
+bytes = { workspace = true }
+http = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+lru = { workspace = true }
+tracing = { workspace = true }

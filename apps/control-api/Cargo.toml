@@ -1,0 +1,34 @@
+[package]
+name = "hundaf-control-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hundaf-control-api"
+path = "src/main.rs"
+
+[dependencies]
+hundaf-common = { workspace = true }
+hundaf-config = { workspace = true }
+hundaf-logging = { workspace = true }
+
+tokio = { workspace = true }
+tokio-stream = { version = "0.1", features = ["sync"] }
+async-stream = "0.3"
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+clap = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+parking_lot = { workspace = true }
+reqwest = { workspace = true }
+futures-util = { workspace = true }
+async-trait = { workspace = true }
+sha2 = { workspace = true }
